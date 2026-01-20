@@ -1,0 +1,87 @@
+/* Navbar.scss */
+.navbar {
+  background: #6a1b9a;
+  color: #fff;
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+
+    span {
+      font-weight: 400;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+
+    li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      &:hover {
+        color: #ffcc80;
+      }
+    }
+
+    @media (max-width: 768px) {
+      position: absolute;
+      top: 70px;
+      right: 0;
+      flex-direction: column;
+      background: #6a1b9a;
+      width: 100%;
+      padding: 20px 0;
+      display: none;
+
+      &.active {
+        display: flex;
+      }
+
+      li {
+        text-align: center;
+        margin: 10px 0;
+      }
+    }
+  }
+
+  &__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    span {
+      width: 25px;
+      height: 3px;
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    &.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    &.open span:nth-child(2) {
+      opacity: 0;
+    }
+    &.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    @media (max-width: 768px) {
+      display: flex;
+    }
+  }
+}

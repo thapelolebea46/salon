@@ -1,0 +1,122 @@
+.image-column-gallery {
+  display: grid;
+  gap: 24px;
+  margin: 0 auto;
+  padding: 24px;
+
+  /* MOBILE: 2 x 4 */
+  grid-template-columns: repeat(2, 1fr);
+
+  max-width: 800px;
+  justify-items: center;
+
+  .image-card {
+    width: 100%;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    img {
+      width: 100%;
+      height: 170px; // mobile image size
+      object-fit: cover;
+      display: block;
+    }
+
+    .info {
+      padding: 12px;
+      text-align: center;
+
+      h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0;
+      }
+
+      p {
+        margin-top: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        color: #6a0dad;
+      }
+    }
+  }
+}
+
+/* DESKTOP: 4 x 2 — BIGGER CARDS */
+@media (min-width: 1024px) {
+  .image-column-gallery {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1300px; // wider container
+
+    .image-card {
+      img {
+        min-height: 280px; // 🔥 big desktop images
+      }
+    }
+  }
+}
+
+/* Fullscreen modal */
+/* Fullscreen modal */
+.image-modal {
+  position: fixed; // 🔑 important
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  z-index: 999;
+  height:730px;
+
+  display: flex; // 🔑 missing
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modal content wrapper */
+.image-modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Image */
+.image-modal-content img {
+  max-width: 80vw;
+  max-height: 70vh;
+  border-radius: 12px;
+}
+
+/* Close button */
+.image-modal-content .close-btn {
+  position: absolute;
+  top: -45px; // above image
+  right: 0;
+
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Info */
+.image-modal-content .modal-info {
+  margin-top: 16px;
+  text-align: center;
+  color: #fff;
+}
+
+/* Desktop enhancement */
+@media (min-width: 1024px) {
+  .image-column-gallery {
+    max-width: 800px;
+  }
+}
